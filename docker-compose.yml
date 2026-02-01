@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  dheater:
+    build:
+      context: ./dheater
+      dockerfile: Dockerfile
+    image: levouinse/sofinco-dheater:latest
+    container_name: sofinco-dheater
+    network_mode: host
+    command: ["--help"]
+    restart: "no"
+    labels:
+      - "com.sofinco.description=DHEater - D(HE)at Attack Tool"
+      - "com.sofinco.repository=https://github.com/levouinse/sofinco-dheater"
+    
+  httpflood:
+    build:
+      context: ./golang-httpflood
+      dockerfile: Dockerfile
+    image: levouinse/sofinco-httpflood:latest
+    container_name: sofinco-httpflood
+    network_mode: host
+    restart: "no"
+    labels:
+      - "com.sofinco.description=HTTP Flood Tool"
+      - "com.sofinco.repository=https://github.com/levouinse/sofinco-dheater"
+
